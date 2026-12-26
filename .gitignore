@@ -1,0 +1,42 @@
+# ---- Source Insight 索引缓存（每台机器生成，别提交） ----
+SI/
+
+# ---- 芯片数据手册（版权原因，不随源码公开发布） ----
+芯片资料/
+
+# ---- CMSIS 里本工程用不到的部分（DSP/Lib/NN/RTOS，约 47 MB） ----
+ARM/CyberCAR/Drivers/CMSIS/DSP/
+ARM/CyberCAR/Drivers/CMSIS/Lib/
+ARM/CyberCAR/Drivers/CMSIS/NN/
+ARM/CyberCAR/Drivers/CMSIS/RTOS/
+ARM/CyberCAR/Drivers/CMSIS/RTOS2/
+ARM/CyberCAR/Drivers/CMSIS/docs/
+
+# ---- Keil 编译产物 ----
+ARM/CyberCAR/MDK-ARM/CyberCAR/
+*.o
+*.crf
+*.d
+*.axf
+*.hex
+*.bin
+*.map
+*.lnp
+*.dep
+*.lst
+*.htm
+
+# ---- Keil 用户界面布局（每人不同） ----
+*.uvguix.*
+*.uvguix
+
+# ---- 杂项 ----
+*.zip
+*.bak
+Thumbs.db
+desktop.ini
+.vscode/
+
+# ---- PCB 工程（还没弄好，暂不入库）----
+PCB/
+PCB_v2/
