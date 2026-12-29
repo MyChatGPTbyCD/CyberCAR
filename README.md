@@ -13,20 +13,22 @@
 
 ## 现在：最小验证
 
-> **2026-12-27，第一次上电实验失败：反转阶段 F103 晶振被击穿。**
-> 当前固件已把反转关掉，只跑「等 1 s → 两轮正转 60% 1.5 s → 停」。
+> **2026-12-29 复测：换用第二块 F103，USB 给逻辑供电 + 18650 直接给 TB6612 VM，只正转和只反转分别通过。**
+> 板里目前是临时反转循环诊断固件（`APP_CAR_DEMO_DIRECTION = -1`），不是最终演示。
+> MT3068 给开发板的供电路径尚未验证；收尾时 18650 意外短路报废，实验暂停。
+> **2026-12-27 第一次上电时反转阶段烧晶振的原因仍未查清。**
 
-实验记录：[Problems/Experimental phenomena/README.txt](<Problems/Experimental phenomena/README.txt>)  
-现场照片：[1.jpg](<Problems/Experimental phenomena/1.jpg>) · [2.jpg](<Problems/Experimental phenomena/2.jpg>)
+- 实验记录：[2026-12-29 复测](<Doc/实验记录/2026-12-29.md>) · [2026-12-27 第一次实验](<Problems/Experimental phenomena/README.txt>)
+- 照片：[12-29 重新接线与放大图](<Problems/Reattempt_20261229/>) · [12-27 1.jpg](<Problems/Experimental phenomena/1.jpg>) · [2.jpg](<Problems/Experimental phenomena/2.jpg>)
 
 ### 当前硬件
 
 | 部件 | 型号 / 数量 |
 |---|---|
-| 主控 | STM32F103C8T6 最小系统板 ×1 |
+| 主控 | STM32F103C8T6 最小系统板（当前使用 12-29 新换的第二块；第一块已报废） |
 | 驱动 | TB6612FNG 双路 H 桥 ×1 |
 | 电机 | TT 减速电机 ×2 |
-| 电源 | 单节 18650；电机走 VM，MT3068 升压 5.0 V 给开发板 |
+| 电源 | 12-29 复测：USB 给 F103 逻辑供电 + 单节 18650 直接给 TB6612 VM；MT3068 升压 5.0 V 给开发板的路径待重新验证 |
 | 调试 | ST-Link（SWD） |
 
 接线表、上电步骤和排查顺序：[Doc/接线与首次上电.md](<Doc/接线与首次上电.md>)。
@@ -36,9 +38,12 @@
 - [x] STM32F103C8T6 CubeMX 工程：72 MHz；TIM2 CH1 / CH2，20 kHz PWM
 - [x] BSP 电机驱动：`bsp_motor_set(左/右, -1000..1000)`，限幅、方向、滑行停止
 - [x] 应用层上电状态机：`app_car.c`
-- [x] Keil MDK 编译通过：`0 Error(s), 0 Warning(s)`（`ARM/CyberCAR/MDK-ARM/build_forward_only.log`）
-- [ ] 关闭反转后的正转复测
-- [ ] 找出第一次实验烧板的原因
+- [x] Keil MDK 编译通过：`0 Error(s), 0 Warning(s)`（12-29 的 `build_reverse_only.log`、`build_reverse_repeat_diag.log` 同样通过）
+- [x] 12-29 第二块 F103 只正转、只反转分别复测通过（USB 供逻辑 + 18650 直接供 VM；轮子架空）
+- [ ] 短路影响范围复查，以及 MT3068 给开发板 5V 供电的路径验证
+- [ ] 找出第一次实验烧板的原因（12-29 只查明“反转没动作”是 VM 未真正供电，不是烧板原因）
+- [ ] 恢复干净的最终演示固件（当前为临时反转循环诊断版）
+- [ ] FreeRTOS
 - [ ] 遥控 / 通信 / 闭环
 - [ ] 声浪、灯光、漂移录像
 - [ ] 赛博宽体卡丁车

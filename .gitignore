@@ -26,6 +26,9 @@ ARM/CyberCAR/MDK-ARM/CyberCAR/
 *.lst
 *.htm
 
+# 2026-12-29 的 Flash 回读证据（其余 bin 仍视为构建产物）
+!Problems/Reattempt_20261229/readback_20261229.bin
+
 # ---- Keil 用户界面布局（每人不同） ----
 *.uvguix.*
 *.uvguix
